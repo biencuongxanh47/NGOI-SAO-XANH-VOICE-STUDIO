@@ -415,18 +415,6 @@ export const SidebarFooter: React.FC<{
 }> = ({ apiUrl, info, onChecked }) => (
   <footer className="studio-sidebar-footer">
     <div className="studio-sidebar-credit">
-      <span>
-        by{" "}
-        <a
-          className="rounded-sm font-bold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2"
-          href="https://me.cuongit.net"
-          rel="noopener noreferrer"
-          target="_blank"
-          title={t("Trang cá nhân Cường IT (mở tab mới)")}
-        >
-          {t("Cường IT")}
-        </a>
-      </span>
       <span className="studio-sidebar-version" title={t("Phiên bản hiện tại")}>
         {info ? `v${info.current}` : t("Đang kết nối…")}
       </span>
