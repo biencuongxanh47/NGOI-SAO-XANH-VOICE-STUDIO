@@ -18,10 +18,11 @@ jobs:
       - name: Validate and extract source bundle
         shell: pwsh
         run: |
-          $archive = "NGOI_SAO_XANH_VOICE_STUDIO_BAN_HOP_NHAT_SAU_RA_SOAT.zip"
-          if (!(Test-Path $archive)) {
-            throw "Missing $archive. Upload the source ZIP to the repository root first."
+          $archives = @(Get-ChildItem -Path $PWD -File -Filter "NGOI_SAO_XANH_VOICE_STUDIO_BAN_HOP_NHAT_SAU_RA_SOAT*.zip")
+          if ($archives.Count -ne 1) {
+            throw "Expected exactly one reviewed source ZIP in repository root; found $($archives.Count)."
           }
+          $archive = $archives[0].FullName
           $temp = Join-Path $env:RUNNER_TEMP "voice-source"
           Expand-Archive -LiteralPath $archive -DestinationPath $temp -Force
           $source = Join-Path $temp "NGOI_SAO_XANH_VOICE_STUDIO"
