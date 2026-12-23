@@ -982,7 +982,7 @@ export const TtsStudio: React.FC = () => {
                   <div className="studio-editor-area">
                     <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border border-emerald-900/20 bg-emerald-950/5 px-4 py-3">
                       <label htmlFor="news-reading-profile" className="text-sm font-semibold">
-                        Chế độ đọc bản tin
+                        {t("Chế độ đọc bản tin")}
                       </label>
                       <select
                         id="news-reading-profile"
@@ -1000,12 +1000,12 @@ export const TtsStudio: React.FC = () => {
                           setSpeed(profileSpeed[profile] ?? 1.0);
                         }}
                       >
-                        <option value="news">Thời sự nghiêm túc</option>
-                        <option value="inspiring">Tuyên truyền truyền cảm</option>
-                        <option value="standard">Tiêu chuẩn</option>
+                        <option value="news">{t("Thời sự nghiêm túc")}</option>
+                        <option value="inspiring">{t("Tuyên truyền truyền cảm")}</option>
+                        <option value="standard">{t("Tiêu chuẩn")}</option>
                       </select>
                       <span className="text-xs text-muted-foreground">
-                        Chế độ chọn tốc độ đọc; mức biểu cảm còn phụ thuộc giọng và model.
+                        {t("Chế độ chọn tốc độ đọc; mức biểu cảm còn phụ thuộc giọng và model.")}
                       </span>
                     </div>
                     <TextEditor
