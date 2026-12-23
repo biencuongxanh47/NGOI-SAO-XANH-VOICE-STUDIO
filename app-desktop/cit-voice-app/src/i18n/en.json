@@ -819,5 +819,10 @@
   "Tiếng Việt": "Vietnamese",
   "Tiếng nước ngoài": "Other languages",
   "Tải về · {0}": "Download · {0}",
-  "Đề xuất": "Recommended"
+  "Đề xuất": "Recommended",
+  "Chế độ đọc bản tin": "News reading mode",
+  "Thời sự nghiêm túc": "Serious news",
+  "Tuyên truyền truyền cảm": "Inspirational delivery",
+  "Tiêu chuẩn": "Standard",
+  "Chế độ chọn tốc độ đọc; mức biểu cảm còn phụ thuộc giọng và model.": "This mode adjusts reading speed; expressiveness also depends on the selected voice and model."
 }
