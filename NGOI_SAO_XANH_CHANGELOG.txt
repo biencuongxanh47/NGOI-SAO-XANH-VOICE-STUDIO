@@ -1,0 +1,17 @@
+NGÔI SAO XANH VOICE STUDIO - BẢN CHUYỂN ĐỔI NHẬN DIỆN BAN ĐẦU
+================================================================
+
+Bản này bắt đầu chuyển nhận diện giao diện từ CIT Voice Studio sang
+NGÔI SAO XANH VOICE STUDIO. Lõi TTS, API, tên các khóa lưu dữ liệu,
+đường dẫn runtime và cơ chế cập nhật gốc được giữ nguyên có chủ đích.
+
+Các thay đổi hiện tại:
+- Tên hiển thị ở màn hình khởi động, thanh tiêu đề và trang giới thiệu.
+- Tông màu giao diện chuyển sang xanh lá quân đội.
+- Nội dung văn bản đọc thử mặc định được cập nhật.
+- Tên cửa sổ Desktop và tiêu đề launcher được cập nhật.
+
+Đây là bản mã nguồn phát triển, chưa phải bộ cài EXE phát hành.
+Trước khi phân phối cần hoàn thiện biểu tượng, metadata, tên tiến trình,
+cơ chế cập nhật riêng và rà soát giấy phép của các thư viện/mô hình.
+Giữ lại LICENSE và thông báo bản quyền của dự án gốc.

@@ -1,0 +1,5 @@
+MVP đầu tiên của NGÔI SAO XANH VOICE STUDIO
+
+Đây là giao diện desktop riêng PySide6, không phải chỉ đổi màu giao diện CIT. Nó gọi API tổng hợp âm thanh cục bộ của engine nền, truy vấn danh sách giọng và trạng thái engine, cho phép tạo âm thanh, nghe thử và lưu MP3/WAV.
+
+Giới hạn hiện tại: backend engine vẫn kế thừa từ dự án CIT; MVP chưa phải bộ cài EXE, chưa thay thế hoàn toàn mọi màn hình/tính năng nâng cao của CIT. Cần chạy kiểm thử tích hợp trên Windows thật. Giữ LICENSE, NOTICE và THIRD-PARTY-NOTICES gốc.

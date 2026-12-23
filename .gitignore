@@ -1,44 +1,52 @@
-# Python
+# Python-generated files
 __pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.venv/
-.xpu_venv/
-gpu_venv/
+*.py[oc]
 build/
 dist/
+wheels/
+*.egg-info
+.pytest_cache/
+
+# Virtual environments
+.venv
+.xpu_venv
+gpu_venv/
+addons/
+outputs/
+.env
+
+node_modules/   
+
+# Mo hinh tai san de dong goi kem (312 MB) - khong commit
+models/
+
+# Spec file PyInstaller sinh ra moi lan build
 *.spec
 
-# Frontend
-node_modules/
-**/node_modules/
-**/dist/
+# File log do ung dung sinh ra luc chay
+*.log
+chan-doan.txt
 
-# Models and caches (download separately; do not commit)
-models/
+/work
+# Ban clone repo public (github.com/Cuongyd196/cit-voice-studio), khong thuoc repo nay
+/public/
+
+# Ghi chu noi bo cho Claude Code - giu tren may, khong dua len repo
+CLAUDE.md
+
+# Local model caches and generated speech
 **/models/
 **/hf_cache/
 **/huggingface/
 *.onnx
-*.safetensors
-*.pt
-*.pth
-*.bin
-
-# Generated audio and user data
-outputs/
 *.wav
 *.mp3
 *.flac
 *.m4a
 *.webm
+*.safetensors
+*.pt
+*.pth
+*.bin
 *.log
-.env
-.env.*
-!.env.example
-chan-doan.txt
-
-# Local-only files
-CLAUDE.md
-/public/
+BAO_CAO_KIEM_TRA_WINDOWS_*.txt
