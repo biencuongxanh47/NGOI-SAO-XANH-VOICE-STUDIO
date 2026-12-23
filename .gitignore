@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.xpu_venv/
+gpu_venv/
+build/
+dist/
+*.spec
+
+# Frontend
+node_modules/
+**/node_modules/
+**/dist/
+
+# Models and caches (download separately; do not commit)
+models/
+**/models/
+**/hf_cache/
+**/huggingface/
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# Generated audio and user data
+outputs/
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.webm
+*.log
+.env
+.env.*
+!.env.example
+chan-doan.txt
+
+# Local-only files
+CLAUDE.md
+/public/
