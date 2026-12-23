@@ -118,7 +118,7 @@ def render(output: Path = ROOT / "assets" / "splash.png") -> Path:
     draw.line((48 * s, 316 * s, 592 * s, 316 * s), fill="#1e293b", width=s)
     draw.ellipse((48 * s, 340 * s, 55 * s, 347 * s), fill="#2dd4bf")
     _text(draw, 64, 348, "Starting…  ·  Đang khởi động…", 12, "#e2e8f0", 600)
-    _text(draw, 592, 348, f"v{APP_VERSION}  ·  Cường IT", 11, "#64748b", 500, anchor_right=True)
+    _text(draw, 592, 348, f"v{APP_VERSION}", 11, "#64748b", 500, anchor_right=True)
 
     canvas.convert("RGB").resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS).save(output)
     return output
