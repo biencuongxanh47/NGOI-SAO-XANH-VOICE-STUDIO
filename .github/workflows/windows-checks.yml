@@ -1,0 +1,55 @@
+name: Windows and frontend checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend install and production build
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app-desktop/cit-voice-app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app-desktop/cit-voice-app/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Run frontend tests
+        run: npm test
+      - name: Type check
+        run: npm run typecheck
+      - name: Build frontend
+        run: npm run build
+
+  python-source:
+    name: Python source validation
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python source
+        shell: pwsh
+        run: |
+          python -m compileall -q apps src scripts tests
