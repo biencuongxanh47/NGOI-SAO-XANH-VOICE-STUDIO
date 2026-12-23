@@ -37,7 +37,7 @@ jobs:
           cache-dependency-path: app-desktop/cit-voice-app/package-lock.json
 
       - name: Install Python runtime and desktop dependencies
-        run: uv sync --frozen --extra desktop
+        run: uv sync --frozen --group desktop
 
       - name: Build frontend
         working-directory: app-desktop/cit-voice-app
