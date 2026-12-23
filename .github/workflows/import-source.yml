@@ -3,9 +3,12 @@ name: Import source bundle
 on:
   workflow_dispatch:
 
+# GITHUB_TOKEN may write repository contents, but cannot grant itself
+# permission to create or modify workflow files. Workflow files from the
+# archive are deliberately excluded and can be added separately by an
+# authorized maintainer.
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   import:
@@ -49,6 +52,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          # Do not let this workflow attempt to push workflow definitions.
+          git reset -q -- .github/workflows
           if (git diff --cached --quiet) {
             Write-Host "No source changes to commit."
             exit 0
