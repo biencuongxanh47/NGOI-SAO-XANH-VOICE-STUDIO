@@ -35,8 +35,10 @@ jobs:
       - name: Run frontend tests
         run: npm test
       - name: Type check
+        if: always()
         run: npm run typecheck
       - name: Build frontend
+        if: always()
         run: npm run build
 
   python-source:
