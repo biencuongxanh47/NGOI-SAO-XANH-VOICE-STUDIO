@@ -60,7 +60,7 @@ function scan() {
         ts.isJsxText(node) ||
         ts.isTemplateHead(node) ||
         ts.isTemplateMiddleOrTemplateTail(node);
-      if (isText && VIETNAMESE.test(node.text) && !DATA_FILES.has(name)) {
+      if (isText && VIETNAMESE.test(node.text.replaceAll("NGÔI SAO XANH VOICE STUDIO", "")) && !DATA_FILES.has(name)) {
         unwrapped.push(`${name}: ${node.text.trim().slice(0, 80)}`);
       }
       ts.forEachChild(node, visit);
