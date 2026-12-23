@@ -1,0 +1,55 @@
+name: Import source bundle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Validate and extract source bundle
+        shell: pwsh
+        run: |
+          $archive = "NGOI_SAO_XANH_VOICE_STUDIO_BAN_HOP_NHAT_SAU_RA_SOAT.zip"
+          if (!(Test-Path $archive)) {
+            throw "Missing $archive. Upload the source ZIP to the repository root first."
+          }
+          $temp = Join-Path $env:RUNNER_TEMP "voice-source"
+          Expand-Archive -LiteralPath $archive -DestinationPath $temp -Force
+          $source = Join-Path $temp "NGOI_SAO_XANH_VOICE_STUDIO"
+          if (!(Test-Path (Join-Path $source "pyproject.toml"))) {
+            throw "The archive does not contain the expected project root."
+          }
+          $forbidden = Get-ChildItem $source -Recurse -File | Where-Object {
+            $_.Extension -in @(".onnx", ".safetensors", ".pt", ".pth") -or
+            $_.FullName -match '[\\/](models|hf_cache|huggingface|node_modules|\.venv)[\\/]'
+          }
+          if ($forbidden) {
+            $forbidden | ForEach-Object { Write-Error $_.FullName }
+            throw "The source archive contains model/cache/dependency files. Import stopped."
+          }
+          Get-ChildItem $source -Force | ForEach-Object {
+            Copy-Item $_.FullName -Destination $PWD -Recurse -Force
+          }
+          Remove-Item $archive -Force
+
+      - name: Commit imported source
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if (git diff --cached --quiet) {
+            Write-Host "No source changes to commit."
+            exit 0
+          }
+          git commit -m "Import complete NGÔI SAO XANH VOICE STUDIO source"
+          git push
